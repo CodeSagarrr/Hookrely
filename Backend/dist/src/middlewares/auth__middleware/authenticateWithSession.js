@@ -1,0 +1,30 @@
+import { findUserById } from "../../repositories/auth/auth.js";
+export const authenticateSession = async (req, res, next) => {
+    try {
+        const userId = req.session.userId;
+        if (!userId) {
+            return res.status(401).json({
+                success: false,
+                message: "Unauthorized",
+            });
+        }
+        const user = await findUserById(userId);
+        if (!user) {
+            return res.status(401).json({
+                success: false,
+                message: "Unauthorized",
+            });
+        }
+        ;
+        req.principle = {
+            userId: user.id,
+            tenantId: user.tenant_id,
+            authMethod: "session"
+        };
+        return next();
+    }
+    catch (error) {
+        next(error);
+    }
+};
+//# sourceMappingURL=authenticateWithSession.js.map

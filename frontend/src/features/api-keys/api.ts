@@ -1,0 +1,5 @@
+import { apiKeys } from "@/mocks/seed"; import { delay, type MockMode } from "@/mocks/utils"; import type { ApiKey } from "@/types/db";
+let seq=4;
+export async function listApiKeys(mock:MockMode=null):Promise<ApiKey[]>{await delay(mock);return mock==="empty"?[]:apiKeys.filter(k=>!k.revoked_at)}
+export async function createApiKey(name:string):Promise<{key:ApiKey;secret:string}>{await delay();if(apiKeys.filter(k=>!k.revoked_at).length>=10)throw new Error("You have reached the 10 active key limit.");seq++;const key:ApiKey={id:`key_${String(seq).padStart(4,"0")}`,tenant_id:"tenant_0001",tenant_name:name,key_prefix:`hr_live_${String(seq).padStart(4,"0")}`,key_hash:"demo_hash",last_used_at:null,revoked_at:null,created_at:"2026-12-29T12:00:00.000Z"};apiKeys.unshift(key);return {key,secret:`hr_live_demo_secret_${String(seq).padStart(4,"0")}`}}
+export async function revokeApiKey(id:string):Promise<void>{await delay();const key=apiKeys.find(k=>k.id===id);if(key)key.revoked_at="2026-12-29T12:00:00.000Z"}
