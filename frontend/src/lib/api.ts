@@ -76,7 +76,7 @@ function toApiError(error: unknown): ApiError {
   });
 }
 
-export const api = axios.create({ baseURL: "/api", withCredentials: true });
+export const api = axios.create({ baseURL: "http://localhost:8080", withCredentials: true });
 
 api.interceptors.response.use(
   (response) => response,

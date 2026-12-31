@@ -15,7 +15,7 @@ export function useSignup() {
     mutationFn: (input: SignupInput) => signup(input),
     onSuccess: (session) => {
       queryClient.setQueryData(queryKeys.me(), session);
-      router.replace("/events");
+      router.replace("/");
     },
   });
 }

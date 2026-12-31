@@ -8,6 +8,7 @@ import { ApiError } from "../src/lib/api";
 
 function handleUnauthorized(): void {
   if (typeof window === "undefined") return;
+  if (window.location.pathname === "/login") return;
   window.location.replace("/login");
 }
 

@@ -6,15 +6,27 @@
 import { api } from "@/lib/api";
 
 export type AuthResponse = {
+  tenant: string;
   user: { id: string; email: string };
-  tenant: { id: string; name: string };
+};
+
+export interface User {
+  id : string
+  email : string
+  tenant_name : string;
+  user_created_at : string
+}
+
+export interface ApiResponse <T extends User | AuthResponse> {
+  success : boolean;
+  data : T
 };
 
 export type LoginInput = { email: string; password: string };
-export type SignupInput = LoginInput & { organization_name: string };
+export type SignupInput = & { tenantName: string } & LoginInput;
 
-export async function signup(input: SignupInput): Promise<AuthResponse> {
-  const response = await api.post<AuthResponse>("/v1/auth/signup", input);
+export async function signup(input: SignupInput): Promise<ApiResponse<AuthResponse>> {
+  const response = await api.post<ApiResponse<AuthResponse>>("/v1/auth/signup", input);
   return response.data;
 }
 
@@ -27,7 +39,7 @@ export async function logout(): Promise<void> {
   await api.post("/v1/auth/logout");
 }
 
-export async function getMe(): Promise<AuthResponse> {
-  const response = await api.get<AuthResponse>("/v1/auth/me");
+export async function getMe(): Promise<ApiResponse<User>> {
+  const response = await api.get<ApiResponse<User>>("/v1/auth/me");
   return response.data;
 }

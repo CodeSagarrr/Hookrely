@@ -5,7 +5,7 @@
  */
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import React, { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Eye, EyeOff, LoaderCircle } from "lucide-react";
 import { ApiError } from "@/lib/api";
@@ -17,7 +17,7 @@ import { useSignup } from "../hooks/use-signup";
 import { loginSchema, signupSchema } from "../schema";
 import { AuthHero } from "./auth-hero";
 
-type AuthField = "email" | "password" | "organization_name";
+type AuthField = "tenantName" | "email" | "password";
 type AuthFormProps = { mode: "login" | "signup" };
 
 function validationErrors(issues: { path: PropertyKey[]; message: string }[]) {
@@ -70,7 +70,8 @@ export function AuthForm({ mode }: AuthFormProps) {
     return () => window.clearInterval(timer);
   }, [retryUntil]);
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: React.SubmitEvent<HTMLFormElement>) {
+    event.isPropagationStopped();
     event.preventDefault();
     setFormError("");
     setFieldErrors({});
@@ -86,9 +87,9 @@ export function AuthForm({ mode }: AuthFormProps) {
         await loginMutation.mutateAsync(input.data);
       } else {
         const input = signupSchema.safeParse({
+          tenantName : values.get("tenantName") ,
           email: values.get("email"),
           password: values.get("password"),
-          organization_name: values.get("organization_name"),
         });
         if (!input.success)
           return setFieldErrors(validationErrors(input.error.issues));
@@ -141,12 +142,12 @@ export function AuthForm({ mode }: AuthFormProps) {
           >
             {mode === "signup" && (
               <FormField
-                id="organization_name"
-                name="organization_name"
-                label="Organization name"
-                autoComplete="organization"
+                id="tenantName"
+                name="tenantName"
+                label="Tenant Name"
+                autoComplete="Tenant Name"
                 autoFocus
-                error={fieldErrors.organization_name}
+                error={fieldErrors.tenantName}
               />
             )}
             <FormField

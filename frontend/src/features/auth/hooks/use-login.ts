@@ -15,7 +15,8 @@ export function useLogin() {
     mutationFn: (input: LoginInput) => login(input),
     onSuccess: (session) => {
       queryClient.setQueryData(queryKeys.me(), session);
-      router.replace("/events");
+      queryClient.invalidateQueries({queryKey : queryKeys.me()})
+      router.replace("/");
     },
   });
 }

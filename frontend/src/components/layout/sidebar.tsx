@@ -11,6 +11,7 @@ import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useMe } from "@/features/auth/hooks/use-me";
 import { useLogout } from "@/features/auth/hooks/use-logout";
+import { User } from "@/features/auth/api";
 
 const links = [
   { href: "/", label: "Overview", icon: Activity },
@@ -29,6 +30,16 @@ export function Sidebar({
 }) {
   const session = useMe();
   const logout = useLogout();
+
+  const sessionData = session
+    ? session.data?.data
+    : {
+        id: "1",
+        email: "user@example.com",
+        tenant_name: "user",
+        user_created_at: "now",
+      };
+
   return (
     <aside className="flex w-full shrink-0 flex-col border-b border-border bg-card p-4 lg:min-h-screen lg:w-56 lg:border-b-0 lg:border-r lg:p-6">
       <Link href="/" className="mb-6 text-base font-semibold tracking-tight">
@@ -59,8 +70,20 @@ export function Sidebar({
         })}
       </nav>
       <div className="mt-6 grid gap-2 border-t border-border pt-4 lg:mt-auto">
-        <p className="truncate text-xs text-muted-foreground" title={session.data?.user.email}>{session.data?.user.email}</p>
-        <Button type="button" variant="ghost" size="sm" className="justify-start px-2 text-muted-foreground" disabled={logout.isPending} onClick={() => logout.mutate()}>
+        <p
+          className="truncate text-xs text-muted-foreground"
+          title={sessionData?.email}
+        >
+          {sessionData?.email}
+        </p>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="justify-start px-2 text-muted-foreground"
+          disabled={logout.isPending}
+          onClick={() => logout.mutate()}
+        >
           <LogOut aria-hidden="true" size={16} strokeWidth={1.75} />
           {logout.isPending ? "Signing out" : "Logout"}
         </Button>
@@ -68,6 +91,3 @@ export function Sidebar({
     </aside>
   );
 }
-
-
-
