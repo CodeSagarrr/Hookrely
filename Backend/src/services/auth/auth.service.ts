@@ -17,6 +17,10 @@ export const createTenantsService = async (
   email: string,
   password: string,
 ) => {
+  if (!tenantName || !email || !password) {
+    logger.error({ status : 400 } , "Inputs are invalid")
+    throw new ApiError(400 , "Inputs are invalid") ;
+  }
   const passwordHash = await hashMaker(password);
 
   try {
@@ -36,6 +40,10 @@ export const createTenantsService = async (
 
 export const createLoginService = async (email: string, password: string) => {
   try {
+    if (!email || !password) {
+    logger.error({ status : 400 } , "Inputs are invalid")
+    throw new ApiError(400 , "Inputs are invalid") ;
+  }
     const user = await findByEmail(email);
 
     if (!user) {

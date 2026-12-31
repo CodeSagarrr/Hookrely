@@ -6,6 +6,12 @@
 import type { ReactNode } from "react";
 import { AuthenticatedShell } from "./authenticated-shell";
 
-export function AppShell({ sidebar, children }: { sidebar: ReactNode; children: ReactNode }) {
+export function AppShell({
+  sidebar,
+  children,
+}: {
+  sidebar: ReactNode;
+  children: ReactNode;
+}) {
   return <AuthenticatedShell sidebar={sidebar}>{children}</AuthenticatedShell>;
 }

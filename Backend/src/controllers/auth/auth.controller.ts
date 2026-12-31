@@ -5,6 +5,7 @@ import {
   getUserService,
 } from "../../services/auth/auth.service.js";
 import {
+  destroySession,
   regenerateSession,
   saveSession,
 } from "../../utils/sessions/sessionCreation.js";
@@ -92,18 +93,55 @@ export const createLoginController = async (
   }
 };
 
+export const logout = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+
+};
+
+export const logoutUserController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    await destroySession(req)
+
+    res.clearCookie("Hookrely.sid" , {
+      path : "/",
+      httpOnly : true,
+      secure : process.env.NODE_ENV === "production",
+      sameSite : "lax",
+    });
+
+    req.log.info({ staus : 204 }, "Logout successfully");
+    return res.status(200).json({
+      success: true,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+
 export const getUserController = async (
   req: Request,
   res: Response,
   next: NextFunction,
 ) => {
-  const id = req.sessionID;
+  try {
+    const id = req.sessionID;
 
-  const result = await getUserService(id);
+    const result = await getUserService(id);
 
-  req.log.info({ result }, "Current user");
-  return res.status(200).json({
-    success: true,
-    data: result,
-  });
+    req.log.info({ result }, "Current user");
+    return res.status(200).json({
+      success: true,
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
 };

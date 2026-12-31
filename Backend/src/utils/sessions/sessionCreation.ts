@@ -17,3 +17,12 @@ export const saveSession = async(req : Request): Promise<void> => {
         })
     })
 }
+
+export const destroySession = async(req : Request): Promise<void> => {
+    return await new Promise<void>((resolve , reject) => {
+        req.session.destroy((err) => {
+            if(err) return reject(err);
+            resolve()
+        })
+    })
+}

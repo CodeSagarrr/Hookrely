@@ -7,7 +7,7 @@ export const SchemaParser =
   async (req: Request ,res: Response , next: NextFunction) => {
     try {
       const body_parsed = await schema.safeParseAsync(req.body);
-      req.body = body_parsed;
+      req.body = body_parsed.data;
       next();
     } catch (error) {
       if (error instanceof ZodError) {

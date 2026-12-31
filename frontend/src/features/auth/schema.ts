@@ -3,15 +3,25 @@
  * Rules mirror the backend limits and normalize email and organization name.
  * Login and signup forms use their matching schema at submit time.
  */
-import { z } from "zod";
+import zod from "zod";
 
 const commonFields = {
-  email: z.string().trim().toLowerCase().email("Enter a valid email address.").max(254),
-  password: z.string().min(10, "Password must be at least 10 characters.").max(128, "Password must be at most 128 characters."),
+  email: zod.email({ error: "Email is required!" }).trim(),
+
+  password: zod
+    .string({ error: "Password is required!" })
+    .trim()
+    .min(6, { error: "Password should be atleast 6 chars" })
+    .max(20, { error: "Password should be maximum 20 chars" }),
 };
 
-export const loginSchema = z.object(commonFields);
-export const signupSchema = z.object({
+export const loginSchema = zod.object(commonFields);
+export const signupSchema = zod.object({
+  tenantName: zod
+    .string({ error: "Invalid tenant name format!" })
+    .trim()
+    .min(3, { error: "Tenant name should be atleast 3 chars" })
+    .max(20, { error: "Tenant name should be maximum 20 chars" }),
+
   ...commonFields,
-  organization_name: z.string().trim().min(1, "Enter your organization name.").max(100, "Organization name must be 100 characters or fewer."),
 });
