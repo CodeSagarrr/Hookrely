@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { createApiKeyController, getApiKeysController, revokeApiKeyController } from '../controllers/api_keys/keyController.js';
+import { createApiKeyController, getApiKeysController, revokeApiKeyController } from '../controllers/api_keys/api_keys.controller.js';
 import { authenticate } from '../middlewares/auth__middleware/authenticate.js';
 import { verifyOrigin } from '../middlewares/verify-origin.js';
 import { v1ApiRateLimit } from "../utils/rate_limiter/limiter.js";

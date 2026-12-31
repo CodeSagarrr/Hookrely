@@ -45,7 +45,8 @@ export const findUserById= async (userId: string) => {
 
 export const findUserBySessionId = async (id: string) => {
   const { rows } = await pool.query(
-    `SELECT u.id , u.email , t.tenantName AS tenant_name , u.created_at AS created_at from users u
+    `SELECT u.id , u.email , t.tenantName AS tenant_name , u.created_at AS user_created_at 
+    from users u
         INNER JOIN sessions s ON u.id = s.user_id
         LEFT JOIN tenants t ON u.tenant_id = t.id
         WHERE s.token_hash = $1  AND expire_at > NOW()`,
